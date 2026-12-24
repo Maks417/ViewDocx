@@ -444,6 +444,34 @@ body {
   margin-bottom: 1.5rem !important;
 }
 
+.html-doc {
+  width: 8.5in;
+  padding: 0.55in;
+  background: white;
+  font: 11pt/1.5 "Segoe UI", sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.html-doc table {
+  border-collapse: collapse;
+  width: 100%;
+  margin-bottom: 1em;
+}
+
+.html-doc :is(th, td) {
+  vertical-align: top;
+  border: 1px solid #cbd5e1;
+  padding: 0.4em 0.65em;
+}
+
+.html-doc :is(th, h2, h3) { color: #1e3a5f; }
+.html-doc pre { white-space: pre-wrap; }
+.html-doc td > :first-child { margin-top: 0; }
+.html-doc td > :last-child { margin-bottom: 0; }
+@media print {
+  .html-doc { width: auto; padding: 0; }
+}
+
 /* Status bar */
 .status-bar {
   display: flex;

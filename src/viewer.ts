@@ -1,4 +1,5 @@
 import type { DocumentKind } from "./detect";
+import { htmlPreview } from "./htmlDoc";
 
 export type { DocumentKind };
 
@@ -122,40 +123,37 @@ export class DocumentViewer {
   }
 
   async render(doc: LoadedDocument): Promise<void> {
-    this.clear();
-
-    if (doc.kind === "legacydoc") {
-      throw new LegacyDocError(doc.name);
+    let bytes = doc.bytes;
+    if (doc.kind === "htmldoc") {
+      const page = htmlPreview(bytes);
+      this.clear();
+      this.container.append(page);
+      return;
     }
-
-    if (doc.kind !== "docx") {
+    if (doc.kind === "legacydoc") {
+      const { convertDocToDocxInWorker } = await import("@quirekit/lit-doc/conversion/browser");
+      bytes = (await convertDocToDocxInWorker(bytes)).docx;
+    } else if (doc.kind !== "docx") {
       throw new Error("Unsupported document format.");
     }
 
-    const buffer = doc.bytes.buffer.slice(
-      doc.bytes.byteOffset,
-      doc.bytes.byteOffset + doc.bytes.byteLength,
-    ) as ArrayBuffer;
-
     const { renderAsync } = await import("docx-preview");
 
-    await renderAsync(buffer, this.container, this.styleContainer, {
+    this.clear();
+    await renderAsync(bytes, this.container, this.styleContainer, {
       className: "docx",
       breakPages: true,
       renderHeaders: true,
       renderFooters: true,
     });
 
+    // docx-preview 0.4 maps the explicit horizontal lrTb used by the converter to vertical-lr.
+    if (doc.kind === "legacydoc") {
+      for (const cell of this.container.querySelectorAll("td")) {
+        if (cell.style.writingMode === "vertical-lr") cell.style.writingMode = "horizontal-tb";
+      }
+    }
+
     this.applyZoom();
-  }
-}
-
-export class LegacyDocError extends Error {
-  readonly fileName: string;
-
-  constructor(fileName: string) {
-    super(`Legacy .doc format is not supported yet: ${fileName}`);
-    this.name = "LegacyDocError";
-    this.fileName = fileName;
   }
 }

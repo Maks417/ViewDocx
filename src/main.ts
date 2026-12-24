@@ -13,7 +13,7 @@ import {
 import { createToolbar, renderRecentList, type ToolbarElements } from "./ui/toolbar";
 import { icon } from "./ui/icons";
 import { computeDocStats, formatBytes, formatCount } from "./stats";
-import { DocumentViewer, LegacyDocError, type DocumentKind, type LoadedDocument } from "./viewer";
+import { DocumentViewer, type DocumentKind, type LoadedDocument } from "./viewer";
 
 interface FileHandle {
   path: string;
@@ -84,7 +84,7 @@ class App {
     await this.refreshRecent();
     await this.loadPendingOpenFiles();
     if (!this.currentPath) {
-      this.setStatus("Ready — open a .docx file");
+      this.setStatus("Ready — open a .docx or .doc file");
     }
   }
 
@@ -161,7 +161,7 @@ class App {
     const version = await getVersion().catch(() => "unknown");
     this.showDialog(
       "About ViewDocx",
-      `ViewDocx is a compact desktop viewer for Microsoft Word .docx documents.\n\nVersion ${version}`,
+      `ViewDocx is a compact desktop viewer for Microsoft Word .docx and .doc documents.\n\nVersion ${version}`,
     );
   }
 
@@ -217,31 +217,19 @@ class App {
   private async loadDocument(info: DocumentInfo, bytes: Uint8Array): Promise<void> {
     const doc: LoadedDocument = { ...info, bytes };
 
-    try {
-      await this.viewer.render(doc);
-      this.currentPath = doc.path;
-      this.currentName = doc.name;
-      this.toolbar.printBtn.disabled = false;
-      this.toolbar.printBtn.dataset.loaded = "true";
-      this.toolbar.saveAsPdfBtn.disabled = false;
-      this.toolbar.saveAsPdfBtn.dataset.loaded = "true";
-      this.setViewerVisible(true);
-      this.updateDocContext(info);
-      this.setStatus(doc.path);
-      this.updateDocStats(doc.bytes.byteLength);
-      this.updateZoomLabel();
-      await this.refreshRecent();
-    } catch (err) {
-      if (err instanceof LegacyDocError) {
-        this.showDialog(
-          "Legacy .doc not supported yet",
-          `"${err.fileName}" uses the older Word 97–2003 format. ViewDocx currently supports .docx only.`,
-        );
-        this.setStatus(`Unsupported: ${err.fileName}`, true);
-        return;
-      }
-      throw err;
-    }
+    await this.viewer.render(doc);
+    this.currentPath = doc.path;
+    this.currentName = doc.name;
+    this.toolbar.printBtn.disabled = false;
+    this.toolbar.printBtn.dataset.loaded = "true";
+    this.toolbar.saveAsPdfBtn.disabled = false;
+    this.toolbar.saveAsPdfBtn.dataset.loaded = "true";
+    this.setViewerVisible(true);
+    this.updateDocContext(info);
+    this.setStatus(doc.path);
+    this.updateDocStats(doc.bytes.byteLength);
+    this.updateZoomLabel();
+    await this.refreshRecent();
   }
 
   private setViewerVisible(visible: boolean): void {
@@ -324,7 +312,7 @@ class App {
         if (!isWordExtension(path)) {
           this.showDialog(
             "Unsupported file",
-            "Please drop a .docx file. Legacy .doc files are detected but not supported yet.",
+            "Please drop a .docx or .doc file.",
           );
           return;
         }

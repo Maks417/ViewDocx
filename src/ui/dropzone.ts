@@ -14,7 +14,7 @@ export interface DropzoneCallbacks {
 export function createDropzone(callbacks: DropzoneCallbacks): DropzoneElements {
   const card = el("div", { className: "dropzone-card glass" }, [
     el("div", { className: "dropzone-icon" }, [icon("document", "lg")]),
-    el("h2", { textContent: "Open a .docx document" }),
+    el("h2", { textContent: "Open a Word document" }),
     el("p", {
       className: "dropzone-lead",
       textContent: "Drag and drop a file here, or choose one from your computer.",
@@ -26,7 +26,7 @@ export function createDropzone(callbacks: DropzoneCallbacks): DropzoneElements {
     }),
     el("p", {
       className: "dropzone-note",
-      textContent: "ViewDocx supports .docx files. Legacy .doc files are detected but not supported yet.",
+      textContent: "Supports .docx, Word 97–2003 .doc and HTML exports saved as .doc.",
     }),
   ]);
 

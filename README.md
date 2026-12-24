@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/github/license/Maks417/ViewDocx)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%2B-blue)
 
-A small Windows desktop app for opening and viewing Microsoft Word `.docx` files — without installing Microsoft Office.
+A small Windows desktop app for opening and viewing Microsoft Word `.docx` and `.doc` files — without installing Microsoft Office.
 
 Built with [Tauri 2](https://v2.tauri.app) and [docx-preview](https://github.com/VolodymyrBaydalka/docxjs) (Apache-2.0).
 
@@ -26,7 +26,7 @@ The installer is about 5–10 MB. On first install it may download the [WebView2
 
 ## Features
 
-- Open `.docx` from the toolbar, drag-and-drop, double-click (file association), or the **Recent** list (up to 10 files)
+- Open `.docx` or `.doc` from the toolbar, drag-and-drop, double-click (file association), or the **Recent** list (up to 10 files)
 - Layout rendering for tables, images, page breaks, headers, and footers
 - Zoom (including fit width), print, and **Save as PDF** (vector export with selectable text — no print dialog)
 - Status bar with file path and document stats
@@ -37,8 +37,8 @@ The installer is about 5–10 MB. On first install it may download the [WebView2
 1. Install from a release (see above), or build from source (contributors).
 2. Open a document:
    - **Open** on the toolbar, or **Ctrl+O**
-   - Drag a `.docx` onto the window
-   - Double-click a `.docx` in File Explorer (after install)
+   - Drag a `.docx` or `.doc` onto the window
+   - Double-click a `.docx` or `.doc` in File Explorer (after install)
    - Pick a file from **Recent** (clock icon)
 3. Use the toolbar for zoom, print, and PDF export.
 
@@ -59,7 +59,8 @@ The installer is about 5–10 MB. On first install it may download the [WebView2
 |---|---|
 | **OS** | Windows 10 or later (64-bit). macOS and Linux builds are not shipped yet. |
 | **Runtime** | [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) — included on Windows 11; installed by the setup program on older systems when needed. |
-| **Formats** | `.docx` only. Legacy `.doc` files are detected and reported as unsupported. |
+| **Formats** | `.docx` and Word 97–2003 `.doc`. [lit-doc](https://www.npmjs.com/package/@quirekit/lit-doc) converts legacy files locally in memory for preview. Layout may differ. Password-protected files are unsupported. |
+| **HTML exports** | UTF-8 HTML saved as `.doc` opens as a static preview with text, lists and tables. Links appear as text. Scripts, source styles and images are omitted. |
 | **Save as PDF** | Windows only (uses WebView2 `PrintToPdf`). |
 | **Editing** | View-only — this is a reader, not a Word replacement. |
 

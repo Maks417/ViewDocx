@@ -42,6 +42,7 @@ pub struct FileHandle {
 pub enum DocumentKind {
     Docx,
     LegacyDoc,
+    HtmlDoc,
     Unknown,
 }
 
@@ -51,6 +52,13 @@ pub fn detect_kind(bytes: &[u8]) -> DocumentKind {
     }
     if bytes.len() >= 8 && bytes[0..8] == [0xD0, 0xCF, 0x11, 0xE0, 0xA1, 0xB1, 0x1A, 0xE1] {
         return DocumentKind::LegacyDoc;
+    }
+    // Some issue trackers export a UTF-8 HTML document with a .doc extension.
+    let start = bytes.strip_prefix(b"\xef\xbb\xbf").unwrap_or(bytes).trim_ascii_start();
+    if start.get(..14).is_some_and(|s| s.eq_ignore_ascii_case(b"<!doctype html"))
+        || start.get(..5).is_some_and(|s| s.eq_ignore_ascii_case(b"<html"))
+    {
+        return DocumentKind::HtmlDoc;
     }
     DocumentKind::Unknown
 }
