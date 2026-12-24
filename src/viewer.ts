@@ -1,4 +1,5 @@
 import type { DocumentKind } from "./detect";
+import { htmlPreview } from "./htmlDoc";
 
 export type { DocumentKind };
 
@@ -123,6 +124,12 @@ export class DocumentViewer {
 
   async render(doc: LoadedDocument): Promise<void> {
     let bytes = doc.bytes;
+    if (doc.kind === "htmldoc") {
+      const page = htmlPreview(bytes);
+      this.clear();
+      this.container.append(page);
+      return;
+    }
     if (doc.kind === "legacydoc") {
       const { convertDocToDocxInWorker } = await import("@quirekit/lit-doc/conversion/browser");
       bytes = (await convertDocToDocxInWorker(bytes)).docx;

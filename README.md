@@ -60,6 +60,7 @@ The installer is about 5–10 MB. On first install it may download the [WebView2
 | **OS** | Windows 10 or later (64-bit). macOS and Linux builds are not shipped yet. |
 | **Runtime** | [WebView2](https://developer.microsoft.com/microsoft-edge/webview2/) — included on Windows 11; installed by the setup program on older systems when needed. |
 | **Formats** | `.docx` and Word 97–2003 `.doc`. [lit-doc](https://www.npmjs.com/package/@quirekit/lit-doc) converts legacy files locally in memory for preview. Layout may differ. Password-protected files are unsupported. |
+| **HTML exports** | UTF-8 HTML saved as `.doc` opens as a static preview with text, lists and tables. Links appear as text. Scripts, source styles and images are omitted. |
 | **Save as PDF** | Windows only (uses WebView2 `PrintToPdf`). |
 | **Editing** | View-only — this is a reader, not a Word replacement. |
 

@@ -26,7 +26,7 @@ export function createDropzone(callbacks: DropzoneCallbacks): DropzoneElements {
     }),
     el("p", {
       className: "dropzone-note",
-      textContent: "Supports .docx and Word 97–2003 .doc files. Some legacy formatting may differ.",
+      textContent: "Supports .docx, Word 97–2003 .doc and HTML exports saved as .doc.",
     }),
   ]);
 
